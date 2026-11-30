@@ -7,7 +7,7 @@
   <label class="search-bar" for="faq-search">
     <svg viewBox="0 0 25 25" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="10.9" cy="10.9" r="9.8"/><path d="M18.2 18.2 23.6 23.6"/></svg>
     <span class="sr-only">Search Knowledge Hub</span>
-    <input id="faq-search" type="search" placeholder="Search GEO, AI citations, human editing, white-label NDA..." disabled title="Interactive search enabled in Phase 1 JS bundle">
+    <input id="faq-search" type="search" placeholder="Search GEO, AI citations, human editing, white-label NDA..." aria-label="Search Knowledge Hub">
   </label>
   <div class="acc">
     <details class="acc-item" open>
@@ -27,4 +27,35 @@
       <div class="acc-body">Yes. Our global team serves North America, Europe, and APAC via JetDigitalPro.com, while our dedicated Indonesian division (jasa-seo.id) delivers native Bahasa Indonesia SEO &amp; GEO campaigns tailored to local search intent.</div>
     </details>
   </div>
+  <p class="search-empty" id="faq-empty" role="status" aria-live="polite" hidden>No questions match your search.</p>
 </section>
+
+<script is:inline>
+  (function () {
+    var input = document.getElementById('faq-search');
+    var items = document.querySelectorAll('#geo-hub .acc-item');
+    var empty = document.getElementById('faq-empty');
+    if (!input || !items.length) return;
+    function filter() {
+      var q = input.value.trim().toLowerCase();
+      var visible = 0;
+      items.forEach(function (it) {
+        var text = it.textContent.toLowerCase();
+        var match = q === '' || text.indexOf(q) !== -1;
+        it.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      if (empty) empty.hidden = visible !== 0;
+    }
+    input.addEventListener('input', filter);
+  })();
+</script>
+
+<style>
+  .search-empty {
+    margin: calc(var(--u) * 18) 0 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: calc(var(--u) * 15);
+  }
+</style>

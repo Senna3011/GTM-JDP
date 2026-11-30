@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import ConsentBanner from '../components/ConsentBanner.astro';
+import SeoHead from '../components/SeoHead.astro';
 
 const ga4Id = import.meta.env.PUBLIC_GA4_ID || '';
 const cfWaToken = import.meta.env.PUBLIC_CF_WA_TOKEN || '';
@@ -9,11 +10,7 @@ const cfBeacon = cfWaToken ? JSON.stringify({ token: cfWaToken }) : '';
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#090909" />
-    <title>JetDigitalPro · Dual-Engine SEO & GEO Content Growth Agency</title>
-    <meta name="description" content="Rank #1 on Google and get cited by ChatGPT, Perplexity & Google AI Overviews. Data-driven, 100% human-edited SEO & GEO content." />
+    <SeoHead schema="both" />
 
     <!-- Cloudflare Web Analytics: cookieless, always on (free). -->
     {cfWaToken && (
