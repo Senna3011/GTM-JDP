@@ -22,7 +22,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x0000000000000000
 
         <div class="f-group">
           <label for="f-url">Website Domain URL *</label>
-          <input id="f-url" name="domain_url" type="url" placeholder="https://yourcompany.com" required />
+          <input id="f-url" name="domain_url" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required />
         </div>
 
         <div class="f-row">
@@ -175,11 +175,16 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x0000000000000000
       setStatus('');
 
       const data = new FormData(form);
+      const normalizeDomainUrl = function (v) {
+        v = (v || '').toString().trim();
+        if (!v) return v;
+        return /^https?:\/\//i.test(v) ? v : 'https://' + v;
+      };
       const payload = {
         full_name: (data.get('full_name') || '').toString().trim(),
         work_email: (data.get('work_email') || '').toString().trim(),
         company_name: (data.get('company_name') || '').toString().trim() || null,
-        domain_url: (data.get('domain_url') || '').toString().trim(),
+        domain_url: normalizeDomainUrl(data.get('domain_url')),
         icp_segment: (data.get('icp_segment') || '').toString(),
         market_region: (data.get('market_region') || 'global').toString(),
         lead_magnet_type: (data.get('lead_magnet_type') || 'free_sample_article').toString(),
