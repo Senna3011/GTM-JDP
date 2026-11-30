@@ -3,6 +3,9 @@ interface Env {
   TURNSTILE_SECRET_KEY?: string;
   DB?: D1Database;
   EDITORIAL_WEBHOOK_URL?: string;
+  CAL_URL?: string;
+  RESEND_API_KEY?: string;
+  FROM_EMAIL?: string;
 }
 
 interface LeadPayload {
@@ -159,11 +162,49 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     );
   }
 
+  // Auto-reply email via Resend (async, non-blocking)
+  if (env.RESEND_API_KEY && env.FROM_EMAIL) {
+    const emailHtml = `
+      <!DOCTYPE html>
+      <html>
+        <body style="font-family: system-ui, sans-serif; line-height: 1.6; color: #111; max-width: 600px; margin: 0 auto; padding: 24px;">
+          <h2 style="color: #111;">Your Free GEO + SEO Sample Article is Queued</h2>
+          <p>Hi ${payload.full_name.trim()},</p>
+          <p>Thanks for requesting a custom sample article for <strong>${domain}</strong>. Our editorial team will research your niche (<strong>${segment}</strong>) and deliver a publish-ready draft within 48 hours.</p>
+          <p><strong>What happens next:</strong></p>
+          <ul>
+            <li>AI citation gap audit for your target keyword: <em>${payload.target_keyword?.trim() || 'TBD'}</em></li>
+            <li>1,200+ word human-edited article with GEO structure</li>
+            <li>Delivered to <strong>${email}</strong></li>
+          </ul>
+          ${env.CAL_URL ? `<p>Want to discuss strategy? <a href="${env.CAL_URL}" style="color: #84cc16;">Book a 15-min strategy call</a> with our team.</p>` : ''}
+          <hr style="border: none; border-top: 1px solid #e5e5e5; margin: 24px 0;" />
+          <p style="font-size: 12px; color: #666;">JetDigitalPro · Zero-risk proof of quality · No credit card required</p>
+        </body>
+      </html>
+    `;
+    ctx.waitUntil(
+      fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${env.RESEND_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: env.FROM_EMAIL,
+          to: email,
+          subject: 'Your Free GEO + SEO Sample Article is Queued',
+          html: emailHtml,
+        }),
+      }).catch(() => {})
+    );
+  }
+
   return json(isStaging ? 200 : 201, {
     success: true,
     lead_id: leadId,
     message: 'Your Free GEO + SEO Sample Article request has been queued.',
     estimated_delivery_hours: 48,
-    next_step_url: 'https://cal.com/jetdigitalpro/strategy-brief',
+    next_step_url: env.CAL_URL || '',
   });
 };

@@ -139,6 +139,9 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x0000000000000000
         s.hidden = !active;
         s.classList.toggle('is-active', active);
       });
+      if (n === 2 && window.turnstile && typeof window.turnstile.reset === 'function') {
+        try { window.turnstile.reset(); } catch (e) {}
+      }
     }
 
     function setStatus(msg, kind) {
@@ -229,7 +232,14 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x0000000000000000
             confirmMsg.textContent =
               body.message || 'Our editorial team will deliver your custom article within 48 hours.';
           }
-          if (confirmCta && body.next_step_url) confirmCta.href = body.next_step_url;
+          if (confirmCta) {
+            if (body.next_step_url) {
+              confirmCta.href = body.next_step_url;
+              confirmCta.hidden = false;
+            } else {
+              confirmCta.hidden = true;
+            }
+          }
           if (confirmBox) {
             confirmBox.hidden = false;
             confirmBox.scrollIntoView({ behavior: 'smooth', block: 'center' });

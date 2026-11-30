@@ -15,8 +15,20 @@ PUBLIC_TURNSTILE_SITE_KEY=
 # Editorial handoff webhook (Discord/Slack free). Leave empty in staging to skip.
 EDITORIAL_WEBHOOK_URL=
 
+# Cal.com booking link (free). Empty = booking button hidden (no 404).
+CAL_URL=
+
 # Cloudflare Web Analytics (free, cookieless) beacon token.
 PUBLIC_CF_WA_TOKEN=
 
 # GA4 Measurement ID (free, e.g. G-XXXXXXXXXX). Empty = GA4 not loaded.
 PUBLIC_GA4_ID=
+
+# Resend email API (free 100/day). Used by submit.ts for auto-reply to lead.
+RESEND_API_KEY=
+
+# Sender email (verified in Resend). E.g. hello@yourdomain.com
+FROM_EMAIL=
+
+# Admin token for protected endpoints (status update, CSV export). Generate with: openssl rand -hex 32
+ADMIN_TOKEN=
