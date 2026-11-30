@@ -1,0 +1,22 @@
+# Local secrets for `wrangler dev` (Cloudflare Workers/Pages Functions).
+# Copy to `.dev.vars` and fill in. NEVER commit `.dev.vars`.
+# All values below are FREE tier.
+
+# Environment mode: "staging" returns HTTP 200, "production" returns 201.
+ENVIRONMENT=staging
+
+# Cloudflare Turnstile (free) — server-side secret used by functions/api/leads/submit.ts
+TURNSTILE_SECRET_KEY=
+
+# Public Turnstile site key — baked into the build, read by LeadForm.astro.
+# Prefix with PUBLIC_ so Astro exposes it to the client.
+PUBLIC_TURNSTILE_SITE_KEY=
+
+# Editorial handoff webhook (Discord/Slack free). Leave empty in staging to skip.
+EDITORIAL_WEBHOOK_URL=
+
+# Cloudflare Web Analytics (free, cookieless) beacon token.
+PUBLIC_CF_WA_TOKEN=
+
+# GA4 Measurement ID (free, e.g. G-XXXXXXXXXX). Empty = GA4 not loaded.
+PUBLIC_GA4_ID=

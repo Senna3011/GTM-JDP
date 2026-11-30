@@ -1,4 +1,5 @@
 interface Env {
+  ENVIRONMENT?: string;
   TURNSTILE_SECRET_KEY?: string;
   DB?: D1Database;
   EDITORIAL_WEBHOOK_URL?: string;
@@ -95,7 +96,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     }
   }
 
-  const isStaging = !env.EDITORIAL_WEBHOOK_URL;
+  const isStaging = env.ENVIRONMENT !== 'production';
   const leadStatus = isStaging ? 'staging_test' : 'new';
 
   const leadId = crypto.randomUUID();

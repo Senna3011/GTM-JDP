@@ -1,0 +1,101 @@
+---
+---
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+  <p class="consent-text">
+    We use privacy-friendly Cloudflare Web Analytics and, with your consent, GA4 to
+    measure traffic and conversions. No ads, no selling data.
+  </p>
+  <div class="consent-actions">
+    <button class="btn btn-ghost" type="button" data-consent="denied">Reject</button>
+    <button class="btn btn-lime" type="button" data-consent="granted">Accept</button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var KEY = 'jdp-consent';
+    var banner = document.getElementById('consent');
+    if (!banner) return;
+
+    var stored = null;
+    try {
+      stored = localStorage.getItem(KEY);
+    } catch (e) {}
+
+    if (!stored) {
+      banner.hidden = false;
+    } else if (stored === 'granted' && typeof window.__jdpLoadGA4 === 'function') {
+      window.__jdpLoadGA4();
+    }
+
+    banner.querySelectorAll('[data-consent]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var choice = btn.getAttribute('data-consent');
+        try {
+          localStorage.setItem(KEY, choice);
+        } catch (e) {}
+        banner.hidden = true;
+        if (choice === 'granted' && typeof window.__jdpLoadGA4 === 'function') {
+          window.__jdpLoadGA4();
+        } else if (window.gtag) {
+          window.gtag('consent', 'update', { analytics_storage: 'denied' });
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .consent {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--u) * 20);
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: min(92vw, calc(var(--u) * 720));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--u) * 16);
+    background: rgba(18, 18, 18, 0.92);
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--lime);
+    border-radius: calc(var(--u) * 16);
+    padding: calc(var(--u) * 18) calc(var(--u) * 22);
+    backdrop-filter: blur(18u);
+    box-shadow: 0 calc(var(--u) * 18) calc(var(--u) * 50) rgba(0, 0, 0, 0.5);
+  }
+  .consent[hidden] {
+    display: none;
+  }
+  .consent-text {
+    margin: 0;
+    flex: 1 1 320px;
+    font-size: calc(var(--u) * 14);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .consent-actions {
+    display: flex;
+    gap: calc(var(--u) * 10);
+    margin-left: auto;
+  }
+  .consent .btn {
+    height: calc(var(--u) * 44);
+    font-size: calc(var(--u) * 14);
+  }
+  @media (max-width: 767px) {
+    .consent {
+      bottom: 12px;
+      padding: 14px 16px;
+    }
+    .consent-actions {
+      width: 100%;
+      justify-content: flex-end;
+    }
+    .consent .btn {
+      height: 40px;
+      font-size: 13px;
+    }
+  }
+</style>

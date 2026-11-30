@@ -1,3 +1,6 @@
+---
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
+---
 <section class="sec" id="free-sample">
   <div class="lead-box">
     <div>
@@ -10,37 +13,335 @@
         <li><span>3</span>Delivered to your inbox in 2–3 business days</li>
       </ul>
     </div>
-    <form class="lead-form" action="#free-sample" method="post">
-      <div class="f-row">
+
+    <form class="lead-form" id="lead-form" novalidate>
+      <input type="hidden" name="lead_magnet_type" value="free_sample_article" />
+
+      <fieldset class="lf-step is-active" data-step="1">
+        <legend class="lf-legend"><span>1</span> Target &amp; Scope</legend>
+
         <div class="f-group">
-          <label for="f-name">Your Name *</label>
-          <input id="f-name" name="name" type="text" placeholder="e.g. Alex Rivera" required>
+          <label for="f-url">Website Domain URL *</label>
+          <input id="f-url" name="domain_url" type="url" placeholder="https://yourcompany.com" required />
+        </div>
+
+        <div class="f-row">
+          <div class="f-group">
+            <label for="f-market">Target Market *</label>
+            <select id="f-market" name="market_region" required>
+              <option value="global">Global / English</option>
+              <option value="id">Indonesia / Bahasa Indonesia</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label for="f-segment">Account Profile *</label>
+            <select id="f-segment" name="icp_segment" required>
+              <option value="saas_b2b">Brand / SaaS / B2B</option>
+              <option value="agency_whitelabel">Digital / SEO Agency (White-Label)</option>
+              <option value="ecommerce_niche">E-Commerce / Niche Brand</option>
+              <option value="umkm_local">UMKM / Local Business (ID)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label for="f-niche">Niche / Industry</label>
+          <input id="f-niche" name="target_niche" type="text" placeholder="e.g. B2B Fintech &amp; Accounting" />
+        </div>
+
+        <button class="btn btn-lime lf-next" type="button">Continue →</button>
+      </fieldset>
+
+      <fieldset class="lf-step" data-step="2" hidden>
+        <legend class="lf-legend"><span>2</span> Contact &amp; Delivery</legend>
+
+        <div class="f-group">
+          <label for="f-name">Full Name *</label>
+          <input id="f-name" name="full_name" type="text" placeholder="e.g. Alex Rivera" required />
         </div>
         <div class="f-group">
           <label for="f-email">Work Email *</label>
-          <input id="f-email" name="email" type="email" placeholder="alex@company.com" required>
-        </div>
-      </div>
-      <div class="f-group">
-        <label for="f-url">Website Domain URL *</label>
-        <input id="f-url" name="domain" type="url" placeholder="https://yourcompany.com" required>
-      </div>
-      <div class="f-row">
-        <div class="f-group">
-          <label for="f-segment">Account Profile</label>
-          <select id="f-segment" name="segment">
-            <option value="brand">Brand / SaaS / B2B</option>
-            <option value="agency">Digital / SEO Agency (White-Label)</option>
-            <option value="local-id">UMKM / Bisnis Lokal (Indonesia)</option>
-          </select>
+          <input id="f-email" name="work_email" type="email" placeholder="alex@company.com" required />
         </div>
         <div class="f-group">
-          <label for="f-topic">Target Topic or Keyword</label>
-          <input id="f-topic" name="topic" type="text" placeholder="e.g. B2B cloud security">
+          <label for="f-company">Company Name</label>
+          <input id="f-company" name="company_name" type="text" placeholder="e.g. SaaS Company ID" />
         </div>
-      </div>
-      <button class="btn btn-lime" type="submit">Send My Free Sample Article →</button>
+        <div class="f-group">
+          <label for="f-topic">Target Keyword / Topic (optional)</label>
+          <input id="f-topic" name="target_keyword" type="text" placeholder="e.g. software akuntansi otomatis" />
+        </div>
+
+        <div class="cf-turnstile" data-sitekey={siteKey}></div>
+
+        <div class="lf-actions">
+          <button class="btn btn-ghost lf-back" type="button">← Back</button>
+          <button class="btn btn-lime" type="submit">Send My Free Sample Article →</button>
+        </div>
+      </fieldset>
+
+      <input type="hidden" name="utm_source" id="utm_source" />
+      <input type="hidden" name="utm_medium" id="utm_medium" />
+      <input type="hidden" name="utm_campaign" id="utm_campaign" />
+      <input type="hidden" name="utm_content" id="utm_content" />
+      <input type="hidden" name="referrer_url" id="referrer_url" />
+
       <p class="form-note">No credit card required · Protected by Cloudflare Turnstile &amp; Strict NDA</p>
+      <p class="lf-status" id="lf-status" role="status" aria-live="polite"></p>
     </form>
+
+    <div class="lf-confirm" id="lf-confirm" hidden>
+      <span class="sec-tag">Request Received</span>
+      <h3>Your free sample is queued.</h3>
+      <p class="sec-sub" id="lf-confirm-msg">Our editorial team will deliver your custom article within 48 hours.</p>
+      <a class="btn btn-lime" id="lf-confirm-cta" href="https://cal.com/jetdigitalpro/strategy-brief" target="_blank" rel="noopener">Book a 15-min Strategy Call</a>
+    </div>
   </div>
 </section>
+
+<script
+  is:inline
+  src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+  async
+  defer
+></script>
+
+<script is:inline>
+  (function () {
+    const form = document.getElementById('lead-form');
+    if (!form || form.dataset.wired === '1') return;
+    form.dataset.wired = '1';
+
+    const steps = form.querySelectorAll('.lf-step');
+    const statusEl = document.getElementById('lf-status');
+    const confirmBox = document.getElementById('lf-confirm');
+    const confirmMsg = document.getElementById('lf-confirm-msg');
+    const confirmCta = document.getElementById('lf-confirm-cta');
+
+    if (confirmCta) {
+      confirmCta.addEventListener('click', function () {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'book_strategy_call' });
+      });
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) {
+      const el = document.getElementById(k);
+      if (el) el.value = params.get(k) || '';
+    });
+    const refEl = document.getElementById('referrer_url');
+    if (refEl) refEl.value = document.referrer || '';
+
+    function showStep(n) {
+      steps.forEach(function (s) {
+        const active = Number(s.dataset.step) === n;
+        s.hidden = !active;
+        s.classList.toggle('is-active', active);
+      });
+    }
+
+    function setStatus(msg, kind) {
+      if (!statusEl) return;
+      statusEl.textContent = msg || '';
+      statusEl.dataset.kind = kind || '';
+    }
+
+    form.querySelectorAll('.lf-next').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const current = btn.closest('.lf-step');
+        const inputs = current.querySelectorAll('input[required], select[required]');
+        for (let i = 0; i < inputs.length; i++) {
+          if (!inputs[i].value.trim() || !inputs[i].checkValidity()) {
+            inputs[i].reportValidity();
+            return;
+          }
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'claim_sample_start' });
+        showStep(2);
+      });
+    });
+
+    form.querySelectorAll('.lf-back').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setStatus('');
+        showStep(1);
+      });
+    });
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      setStatus('');
+
+      const data = new FormData(form);
+      const payload = {
+        full_name: (data.get('full_name') || '').toString().trim(),
+        work_email: (data.get('work_email') || '').toString().trim(),
+        company_name: (data.get('company_name') || '').toString().trim() || null,
+        domain_url: (data.get('domain_url') || '').toString().trim(),
+        icp_segment: (data.get('icp_segment') || '').toString(),
+        market_region: (data.get('market_region') || 'global').toString(),
+        lead_magnet_type: (data.get('lead_magnet_type') || 'free_sample_article').toString(),
+        target_niche: (data.get('target_niche') || '').toString().trim() || null,
+        target_keyword: (data.get('target_keyword') || '').toString().trim() || null,
+        turnstile_token: (data.get('cf-turnstile-response') || '').toString(),
+        attribution: {
+          utm_source: (data.get('utm_source') || '').toString() || null,
+          utm_medium: (data.get('utm_medium') || '').toString() || null,
+          utm_campaign: (data.get('utm_campaign') || '').toString() || null,
+          utm_content: (data.get('utm_content') || '').toString() || null,
+          referrer_url: (data.get('referrer_url') || '').toString() || null,
+        },
+      };
+
+      if (!payload.full_name || !payload.work_email) {
+        setStatus('Please fill in your name and work email.', 'error');
+        showStep(2);
+        return;
+      }
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      setStatus('Submitting…', 'loading');
+
+      try {
+        const res = await fetch('/api/leads/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const body = await res.json().catch(function () {
+          return {};
+        });
+
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'claim_sample_submit', lead_status: res.status });
+
+        if (res.ok && body.success) {
+          form.hidden = true;
+          if (confirmMsg) {
+            confirmMsg.textContent =
+              body.message || 'Our editorial team will deliver your custom article within 48 hours.';
+          }
+          if (confirmCta && body.next_step_url) confirmCta.href = body.next_step_url;
+          if (confirmBox) {
+            confirmBox.hidden = false;
+            confirmBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          return;
+        }
+
+        if (res.status === 409) {
+          setStatus(body.message || 'A request for this domain was already submitted in the last 30 days.', 'error');
+        } else if (res.status === 400 && body.fields) {
+          const first = Object.keys(body.fields)[0];
+          setStatus(body.fields[first] || 'Please check the form fields.', 'error');
+        } else {
+          setStatus(body.message || 'Something went wrong. Please try again.', 'error');
+        }
+      } catch (err) {
+        setStatus('Network error. Please try again.', 'error');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (window.turnstile && typeof window.turnstile.reset === 'function') {
+          try {
+            window.turnstile.reset();
+          } catch (_) {}
+        }
+      }
+    });
+  })();
+</script>
+
+<style>
+  .lf-legend {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 10);
+    font-weight: 600;
+    font-size: calc(var(--u) * 15);
+    color: var(--muted);
+    margin-bottom: calc(var(--u) * 14);
+    padding: 0;
+  }
+  .lf-legend span {
+    display: inline-grid;
+    place-items: center;
+    width: calc(var(--u) * 24);
+    height: calc(var(--u) * 24);
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--lime-ink);
+    font-size: calc(var(--u) * 13);
+    font-weight: 700;
+  }
+  .lf-step {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 16);
+    min-width: 0;
+  }
+  .lf-step[hidden] {
+    display: none;
+  }
+  .lf-actions {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: calc(var(--u) * 12);
+    align-items: stretch;
+    margin-top: calc(var(--u) * 6);
+  }
+  .lf-actions .btn {
+    height: calc(var(--u) * 56);
+    font-size: calc(var(--u) * 16);
+  }
+  .lf-next {
+    height: calc(var(--u) * 56);
+    font-size: calc(var(--u) * 17);
+    margin-top: calc(var(--u) * 6);
+    width: 100%;
+  }
+  .cf-turnstile {
+    margin-top: calc(var(--u) * 4);
+  }
+  .lf-status {
+    margin: 0;
+    font-size: calc(var(--u) * 14);
+    text-align: center;
+    min-height: calc(var(--u) * 18);
+  }
+  .lf-status[data-kind='error'] {
+    color: #ff8a8a;
+  }
+  .lf-status[data-kind='loading'] {
+    color: var(--muted);
+  }
+  .lf-confirm {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--u) * 14);
+    background: #121212;
+    padding: calc(var(--u) * 32);
+    border-radius: calc(var(--u) * 18);
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--lime);
+  }
+  .lf-confirm[hidden] {
+    display: none;
+  }
+  .lf-confirm h3 {
+    margin: 0;
+    font-size: calc(var(--u) * 24);
+    font-weight: 800;
+  }
+  @media (max-width: 767px) {
+    .lf-actions {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

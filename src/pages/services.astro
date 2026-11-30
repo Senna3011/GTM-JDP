@@ -47,8 +47,12 @@ import Footer from '../components/Footer.astro';
       total.textContent = '$' + (q * price).toLocaleString();
       delivery.textContent = 'Estimated delivery: ' + (q <= 8 ? '5–7 business days' : '7–10 business days');
     }
-    qty.addEventListener('input', calc);
-    tier.addEventListener('change', calc);
+    function track() {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'estimator_interact' });
+    }
+    qty.addEventListener('input', function () { track(); calc(); });
+    tier.addEventListener('change', function () { track(); calc(); });
     calc();
   </script>
 </BaseLayout>

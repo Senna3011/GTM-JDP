@@ -1,5 +1,10 @@
 ---
 import '../styles/global.css';
+import ConsentBanner from '../components/ConsentBanner.astro';
+
+const ga4Id = import.meta.env.PUBLIC_GA4_ID || '';
+const cfWaToken = import.meta.env.PUBLIC_CF_WA_TOKEN || '';
+const cfBeacon = cfWaToken ? JSON.stringify({ token: cfWaToken }) : '';
 ---
 <!doctype html>
 <html lang="en">
@@ -9,8 +14,40 @@ import '../styles/global.css';
     <meta name="theme-color" content="#090909" />
     <title>JetDigitalPro · Dual-Engine SEO & GEO Content Growth Agency</title>
     <meta name="description" content="Rank #1 on Google and get cited by ChatGPT, Perplexity & Google AI Overviews. Data-driven, 100% human-edited SEO & GEO content." />
+
+    <!-- Cloudflare Web Analytics: cookieless, always on (free). -->
+    {cfWaToken && (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={cfBeacon}></script>
+    )}
+
+    <!-- GA4/GTM consent gating: default denied, loads only after Accept. -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', { analytics_storage: 'denied' });
+    </script>
+    <script is:inline define:vars={{ ga4Id }}>
+      window.__jdpGA4Loaded = false;
+      window.__jdpLoadGA4 = function () {
+        if (window.__jdpGA4Loaded || !ga4Id) return;
+        window.__jdpGA4Loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4Id;
+        document.head.appendChild(s);
+        window.gtag('js', new Date());
+        window.gtag('config', ga4Id);
+        window.gtag('consent', 'update', { analytics_storage: 'granted' });
+      };
+      try {
+        if (localStorage.getItem('jdp-consent') === 'granted') {
+          window.__jdpLoadGA4();
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <slot />
+    <ConsentBanner />
   </body>
 </html>
