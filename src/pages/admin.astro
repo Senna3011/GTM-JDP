@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Admin — GTM-JDP">
+  <div class="page">
+    <main class="main-wrap">
+      <section class="sec">
+        <div class="sec-head"><span class="sec-tag">Admin</span><h2>Lead Dashboard</h2></div>
+        <div id="admin-gate">
+          <div class="f-group"><label>Admin Token</label><input type="password" id="admin-token" /></div>
+          <button class="btn btn-lime" id="admin-login">Unlock</button>
+        </div>
+        <div id="admin-content" style="display:none;">
+          <table class="masked-table" id="leads-table"><thead><tr><th>Name</th><th>Email</th><th>Website</th><th>Track</th><th>Sync</th></tr></thead><tbody></tbody></table>
+        </div>
+        <p id="admin-status"></p>
+      </section>
+    </main>
+  </div>
+</BaseLayout>
+<script is:inline>
+  const tokenInput = document.getElementById('admin-token');
+  const content = document.getElementById('admin-content');
+  const status = document.getElementById('admin-status');
+  document.getElementById('admin-login').addEventListener('click', async () => {
+    const token = tokenInput.value.trim();
+    if (!token) { status.textContent = 'Token required.'; return; }
+    try {
+      const res = await fetch('/api/leads/export', { headers: { 'X-Admin-Token': token } });
+      if (!res.ok) { status.textContent = 'Access denied.'; return; }
+      const csv = await res.text();
+      const rows = csv.trim().split('\n').slice(1);
+      const tbody = document.querySelector('#leads-table tbody');
+      tbody.innerHTML = rows.map(r => {
+        const c = r.split(',');
+        return `<tr><td>${c[3]||''}</td><td>${c[4]||''}</td><td>${c[5]||''}</td><td>${c[7]||''}</td><td>${c[10]||''}</td></tr>`;
+      }).join('');
+      document.getElementById('admin-gate').style.display = 'none';
+      content.style.display = 'block';
+      status.textContent = `Loaded ${rows.length} leads.`;
+    } catch (e) { status.textContent = 'Error loading leads.'; }
+  });
+</script>

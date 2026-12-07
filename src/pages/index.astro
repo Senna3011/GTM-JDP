@@ -2,11 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
-import IcpGrid from '../components/IcpGrid.astro';
-import PricingGrid from '../components/PricingGrid.astro';
-import CaseStudyGrid from '../components/CaseStudyGrid.astro';
-import LeadForm from '../components/LeadForm.astro';
-import GeoFaqAccordion from '../components/GeoFaqAccordion.astro';
 import Footer from '../components/Footer.astro';
 ---
 <BaseLayout>
@@ -18,77 +13,159 @@ import Footer from '../components/Footer.astro';
     <Navbar />
     <Hero />
     <main class="main-wrap">
-      <IcpGrid />
-      <!-- MODULE 2: COMPARISON MATRIX -->
-      <section class="sec" aria-label="Agency Comparison">
+      <!-- TAM ESTIMATOR -->
+      <section class="sec" id="tam-estimator" aria-label="TAM Estimator">
         <div class="sec-head">
-          <span class="sec-tag">Why JetDigitalPro</span>
-          <h2>Engineered for the AI Search Era</h2>
+          <span class="sec-tag">Interactive TAM Estimator</span>
+          <h2>Estimate Verified Decision-Makers in Your Target Market</h2>
+          <p class="sec-sub">Select your target industry, region, and decision-maker role to preview verified prospect availability.</p>
         </div>
+        <div class="split-card">
+          <div class="split-left">
+            <div class="f-group"><label>Industry</label>
+              <select id="tam-industry"><option value="saas">B2B SaaS</option><option value="logistics">Logistics</option><option value="healthcare">Healthcare</option><option value="manufacturing">Manufacturing</option></select></div>
+            <div class="f-group"><label>Region</label>
+              <select id="tam-region"><option value="global">Global</option><option value="apac">APAC</option><option value="emea">EMEA</option><option value="na">North America</option></select></div>
+            <div class="f-group"><label>Target Role</label>
+              <select id="tam-role"><option value="ceo">CEO / Founder</option><option value="vp">VP Sales</option><option value="cto">CTO</option></select></div>
+          </div>
+          <div class="split-right">
+            <span class="tam-label">Estimated Verified Prospects</span>
+            <span class="tam-number" id="tam-number">—</span>
+            <table class="masked-table">
+              <thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>A*** S******</td><td>CEO / Founder</td><td>a***@company.io</td><td>Verified ✓</td></tr>
+                <tr><td>M*** T******</td><td>VP Sales</td><td>m***@company.io</td><td>Verified ✓</td></tr>
+                <tr><td>J*** L******</td><td>CTO</td><td>j***@company.io</td><td>Verified ✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DUAL-SOLUTION COMPARISON -->
+      <section class="sec" id="solutions" aria-label="Solution Comparison">
+        <div class="sec-head"><span class="sec-tag">Two Ways to Grow</span><h2>Choose the Track That Fits Your Team</h2></div>
         <div class="comp-box">
           <table class="comp-table">
-            <thead>
-              <tr>
-                <th>Capability &amp; Quality Standard</th>
-                <th class="hl">JetDigitalPro (Dual-Engine)</th>
-                <th>Cheap AI Content Mills</th>
-                <th>Traditional SEO Agencies</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Capability</th><th class="hl">GTM App (Self-Serve)</th><th>GTM Managed Service (Done-For-You)</th></tr></thead>
             <tbody>
-              <tr>
-                <td>Google SEO + AI Search (GEO) Optimization</td>
-                <td class="hl"><span class="badge-yes">✓ Built-In Dual Optimization</span></td>
-                <td><span class="badge-no">✕ Raw unedited LLM output</span></td>
-                <td><span class="badge-no">△ Legacy keyword density only</span></td>
-              </tr>
-              <tr>
-                <td>Editorial &amp; Fact-Checking Process</td>
-                <td class="hl"><span class="badge-yes">✓ 100% Senior Human Editors</span></td>
-                <td><span class="badge-no">✕ Zero human verification</span></td>
-                <td><span class="badge-yes">✓ Human writers (slow)</span></td>
-              </tr>
-              <tr>
-                <td>Entity &amp; Schema Markup Readiness</td>
-                <td class="hl"><span class="badge-yes">✓ JSON-LD &amp; Answer-Led H2s</span></td>
-                <td><span class="badge-no">✕ Plain text walls</span></td>
-                <td><span class="badge-no">△ Extra technical fee</span></td>
-              </tr>
-              <tr>
-                <td>Delivery Turnaround &amp; Risk-Free Trial</td>
-                <td class="hl"><span class="badge-yes">✓ 5–7 Days + Free Sample</span></td>
-                <td><span class="badge-yes">✓ Instant (High penalty risk)</span></td>
-                <td><span class="badge-no">✕ 3–6 Weeks + High retainer</span></td>
-              </tr>
+              <tr><td>Lead Database Access</td><td class="hl">✓ Verified contacts</td><td>✓ Team handles sourcing</td></tr>
+              <tr><td>Outreach Execution</td><td class="hl">✓ You run campaigns</td><td>✓ JDP runs multi-channel</td></tr>
+              <tr><td>ICP & Copywriting</td><td class="hl">△ You define</td><td>✓ JDP defines & writes</td></tr>
+              <tr><td>Meeting-Ready Leads</td><td class="hl">△ Self-managed</td><td>✓ Delivered to calendar</td></tr>
+              <tr><td>Best For</td><td class="hl">Teams with sales staff</td><td>Busy founders</td></tr>
             </tbody>
           </table>
         </div>
       </section>
-      <PricingGrid />
-      <!-- PAGE 3: WHITE-LABEL BANNER -->
-      <section class="sec" id="white-label">
-        <div class="wl-banner">
-          <div>
-            <span class="sec-tag">For SEO &amp; Digital Agencies</span>
-            <h2>Scale Your Agency Fulfillment Without Hiring In-House</h2>
-            <p class="sec-sub">Deliver cutting-edge GEO &amp; SEO content under your own brand. We operate invisibly behind strict NDAs with predictable margins and zero editorial headaches.</p>
-            <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
-              <a class="btn btn-lime" href="#free-sample">Request White-Label Sample</a>
-              <a class="btn btn-ghost" href="#case-studies">See Agency Results</a>
-            </div>
+
+      <!-- PIPELINE -->
+      <section class="sec" aria-label="How It Works">
+        <div class="sec-head"><span class="sec-tag">4-Step Pipeline</span><h2>From ICP to Qualified Leads Delivered</h2></div>
+        <div class="pipeline">
+          <div class="pipe-step"><b>1. Define ICP</b><span>Industry, size, role, region</span></div>
+          <div class="pipe-step"><b>2. Enrich & Verify</b><span>Validated contact data</span></div>
+          <div class="pipe-step"><b>3. Multi-Channel Outreach</b><span>Email + LinkedIn sequences</span></div>
+          <div class="pipe-step"><b>4. Qualified Leads Delivered</b><span>Meeting-ready to your calendar</span></div>
+        </div>
+      </section>
+
+      <!-- ROI CALCULATOR -->
+      <section class="sec" id="roi-calculator" aria-label="ROI Calculator">
+        <div class="sec-head"><span class="sec-tag">Pipeline ROI Calculator</span><h2>Project Revenue From Monthly Leads</h2></div>
+        <div class="split-card">
+          <div class="split-left">
+            <div class="f-group"><label>Monthly Leads Target</label><input type="number" id="roi-leads" value="50" min="1" /></div>
+            <div class="f-group"><label>Average Deal Size (USD)</label><input type="number" id="roi-deal" value="5000" min="1" /></div>
           </div>
-          <div class="wl-specs">
-            <div class="wl-stat"><b>100% NDA</b><span>Strict client confidentiality &amp; unbranded docs</span></div>
-            <div class="wl-stat"><b>5–7 Days</b><span>Guaranteed SLA turnaround for client sprints</span></div>
-            <div class="wl-stat"><b>GEO Ready</b><span>AI citation reports you can present to clients</span></div>
-            <div class="wl-stat"><b>2 Regions</b><span>Global English &amp; local Indonesian fulfillment</span></div>
+          <div class="split-right">
+            <span class="tam-label">Projected Monthly Revenue</span>
+            <span class="tam-number" id="roi-result">$250,000</span>
+            <p class="roi-note">Supporting metrics: estimated qualified meetings and pipeline value scale with your inputs.</p>
           </div>
         </div>
       </section>
-      <CaseStudyGrid />
-      <GeoFaqAccordion />
-      <LeadForm />
+
+      <!-- PRICING -->
+      <section class="sec" id="pricing" aria-label="Pricing">
+        <div class="sec-head"><span class="sec-tag">Pricing & Packages</span><h2>Clear Plans for App and Managed Service</h2></div>
+        <div class="pricing-grid">
+          <div class="pricing-card"><h3>GTM App</h3><p class="price">$99<span>/mo</span></p><ul><li>Verified B2B database access</li><li>Outreach automation</li><li>Email verification</li></ul><a class="btn btn-lime" href="#qualify">Start Trial</a></div>
+          <div class="pricing-card featured"><span class="badge">MOST POPULAR</span><h3>GTM Managed Service</h3><p class="price">$1,500<span>/mo</span></p><ul><li>ICP mapping & copywriting</li><li>Multi-channel outreach</li><li>Meeting-ready leads delivered</li></ul><a class="btn btn-lime" href="#qualify">Book Discovery Call</a></div>
+          <div class="pricing-card"><h3>Hybrid</h3><p class="price">Custom</p><ul><li>App access + managed campaigns</li><li>Dedicated account manager</li><li>Custom volume</li></ul><a class="btn btn-ghost" href="#qualify">Request Quote</a></div>
+        </div>
+      </section>
+
+      <!-- QUALIFICATION FORM -->
+      <section class="sec" id="qualify" aria-label="Qualification Form">
+        <div class="sec-head"><span class="sec-tag">Get Started</span><h2>Qualify in 3 Quick Steps</h2></div>
+        <form id="qualify-form" class="lead-form">
+          <div class="step-indicator"><span>1. Solution Track</span><span>2. Target Market</span><span>3. Contact Details</span></div>
+          <div class="f-group"><label>Solution Track</label>
+            <select name="solution_track" required>
+              <option value="SELF_SERVE_APP">GTM App (Self-Serve)</option>
+              <option value="MANAGED_SERVICE">GTM Managed Service</option>
+              <option value="HYBRID">Both / Hybrid</option>
+            </select></div>
+          <div class="f-row">
+            <div class="f-group"><label>Target Industry</label><input type="text" name="target_industry" placeholder="e.g. B2B SaaS" required /></div>
+            <div class="f-group"><label>Monthly Lead Goal</label><input type="number" name="monthly_lead_goal" placeholder="50" min="1" required /></div>
+          </div>
+          <div class="f-row">
+            <div class="f-group"><label>Full Name</label><input type="text" name="full_name" required /></div>
+            <div class="f-group"><label>Work Email</label><input type="email" name="work_email" required /></div>
+          </div>
+          <div class="f-row">
+            <div class="f-group"><label>Company Website</label><input type="text" name="company_website" placeholder="e.g. company.com" required /></div>
+            <div class="f-group"><label>Phone (optional)</label><input type="tel" name="phone_number" /></div>
+          </div>
+          <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-callback="onTurnstile"></div>
+          <input type="hidden" name="turnstile_token" id="turnstile-token" />
+          <button type="submit" class="btn btn-lime">Submit &amp; Continue</button>
+          <p class="form-note" id="form-status"></p>
+        </form>
+      </section>
     </main>
     <Footer />
   </div>
 </BaseLayout>
+
+<script is:inline>
+  window.onTurnstile = function(token){ document.getElementById('turnstile-token').value = token; };
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script is:inline> const tamData = {global:{ceo:12400,vp:8200,cto:5100},apac:{ceo:3100,vp:2050,cto:1275},emea:{ceo:4200,vp:2772,cto:1734},na:{ceo:5100,vp:3363,cto:2091}}, logistics:{global:{ceo:6200,vp:4092,cto:2548},apac:{ceo:1550,vp:1023,cto:637},emea:{ceo:2108,vp:1381,cto:866},na:{ceo:2542,vp:1678,cto:1045}}, healthcare:{global:{ceo:9800,vp:6468,cto:4028},apac:{ceo:2450,vp:1617,cto:1007},emea:{ceo:3332,vp:2199,cto:1369},na:{ceo:4018,vp:2652,cto:1652}}, manufacturing:{global:{ceo:15600,vp:10296,cto:6412},apac:{ceo:3900,vp:2574,cto:1603},emea:{ceo:5304,vp:3499,cto:2180},na:{ceo:6396,vp:4221,cto:2629}} };
+  const ind = document.getElementById('tam-industry');
+  const reg = document.getElementById('tam-region');
+  const role = document.getElementById('tam-role');
+  const num = document.getElementById('tam-number');
+  function updateTam() { const v = tamData[ind.value]?.[reg.value]?.[role.value]; num.textContent = v ? v.toLocaleString() + ' Verified Decision-Makers' : '—'; fetch('/api/tam/simulate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({selected_industry:ind.value,target_role:role.value,target_region:reg.value,estimated_leads_count:v||0})}).catch(()=>{}); }
+  [ind, reg, role].forEach(el => el.addEventListener('change', updateTam));
+  updateTam();
+
+  const leads = document.getElementById('roi-leads');
+  const deal = document.getElementById('roi-deal');
+  const roiResult = document.getElementById('roi-result');
+  function updateRoi() { const r = (Number(leads.value) || 0) * (Number(deal.value) || 0); roiResult.textContent = '$' + r.toLocaleString(); }
+  [leads, deal].forEach(el => el.addEventListener('input', updateRoi));
+  updateRoi();
+
+  const form = document.getElementById('qualify-form');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const freeDomains = ['gmail.com','yahoo.com','hotmail.com','outlook.com','aol.com','icloud.com','protonmail.com'];
+    const email = (fd.get('work_email')||'').toLowerCase();
+    if (freeDomains.includes(email.split('@')[1])) { status.textContent = 'Please use a business email address.'; return; }
+    if (!document.getElementById('turnstile-token').value) { status.textContent = 'Please complete the verification.'; return; }
+    const payload = { full_name: fd.get('full_name'), work_email: fd.get('work_email'), company_website: fd.get('company_website'), phone_number: fd.get('phone_number') || null, solution_track: fd.get('solution_track'), target_industry: fd.get('target_industry'), monthly_lead_goal: Number(fd.get('monthly_lead_goal')) || null, turnstile_token: document.getElementById('turnstile-token').value };
+    status.textContent = 'Submitting...';
+    try {
+      const res = await fetch('/api/leads/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json();
+      status.textContent = res.ok ? 'Submitted successfully. Our team will reach out shortly.' : (data.message || 'Submission failed. Please try again.');
+    } catch (err) { status.textContent = 'Network error. Please try again.'; }
+  });
+</script>

@@ -2,15 +2,7 @@ interface Env {
   DB?: D1Database;
 }
 
-const VALID_STATUSES = [
-  'new',
-  'verified',
-  'in_editorial',
-  'sample_delivered',
-  'call_booked',
-  'closed_won',
-  'rejected',
-] as const;
+const VALID_STATUSES = ['PENDING', 'SYNCED', 'FAILED'] as const;
 
 type LeadStatus = (typeof VALID_STATUSES)[number];
 
@@ -59,7 +51,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   }
 
   await env.DB.prepare(
-    `UPDATE gtm_leads SET status = ?, updated_at = datetime('now') WHERE id = ?`
+    `UPDATE gtm_leads SET crm_sync_status = ?, updated_at = datetime('now') WHERE id = ?`
   )
     .bind(newStatus, leadId)
     .run();

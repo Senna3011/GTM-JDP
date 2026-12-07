@@ -1,19 +1,6 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Navbar from '../components/Navbar.astro';
-import Footer from '../components/Footer.astro';
-import LeadForm from '../components/LeadForm.astro';
+const target = '/';
 ---
-<BaseLayout>
-  <div class="page">
-    <div class="panel" aria-hidden="true">
-      <i class="bar l b1"></i><i class="bar l b2"></i><i class="bar l b3"></i><i class="bar l b4"></i><i class="bar l b5"></i>
-      <i class="bar r b1"></i><i class="bar r b2"></i><i class="bar r b3"></i><i class="bar r b4"></i><i class="bar r b5"></i>
-    </div>
-    <Navbar />
-    <main class="main-wrap">
-      <LeadForm />
-    </main>
-    <Footer />
-  </div>
-</BaseLayout>
+<meta http-equiv="refresh" content={`0;url=${target}`} />
+<script is:inline>window.location.replace('/');</script>
+<p>Redirecting…</p>

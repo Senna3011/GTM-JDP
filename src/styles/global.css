@@ -29,6 +29,7 @@ body{
 }
 a{ color:inherit; text-decoration:none; }
 button,input,select{ font:inherit; color:inherit; }
+select,option{ background:#1b1b1b; color:#fff; }
 button{ background:none; border:0; padding:0; cursor:pointer; }
 svg{ display:block; }
 :focus-visible{ outline:2px solid var(--lime); outline-offset:3px; }
@@ -291,10 +292,10 @@ details.acc-item[open] summary svg{ transform:rotate(180deg); stroke:var(--lime)
 .f-group label{ font-size:calc(var(--u) * 14); font-weight:500; color:var(--muted); }
 .f-group input, .f-group select{
   height:calc(var(--u) * 50); padding:0 calc(var(--u) * 16);
-  border-radius:calc(var(--u) * 11); background:#1b1b1b; border:1px solid var(--rule);
+  border-radius:calc(var(--u) * 11); background:#1E293B; border:1px solid rgba(255,255,255,0.12);
   font-size:calc(var(--u) * 15); color:#fff; outline:none; transition:border-color .2s;
 }
-.f-group input:focus, .f-group select:focus{ border-color:var(--lime); }
+.f-group input:focus, .f-group select:focus{ border-color:#84CC16; box-shadow:0 0 0 2px rgba(132,204,22,0.25); }
 .lead-form .btn-lime{ height:calc(var(--u) * 56); font-size:calc(var(--u) * 17); margin-top:calc(var(--u) * 6); width:100%; }
 .form-note{ font-size:calc(var(--u) * 13); color:var(--muted); text-align:center; margin:0; }
 
@@ -344,3 +345,13 @@ details.acc-item[open] summary svg{ transform:rotate(180deg); stroke:var(--lime)
 }
 
 
+
+.split-card{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*24);background:var(--card);border:1px solid var(--rule);border-radius:calc(var(--u)*18);padding:calc(var(--u)*32);}
+.split-left,.split-right{display:flex;flex-direction:column;gap:calc(var(--u)*16);}
+.split-right{justify-content:center;}
+.tam-number{font-size:calc(var(--u)*34);font-weight:800;color:var(--lime);}
+.masked-table{width:100%;border-collapse:collapse;font-size:calc(var(--u)*13);}
+.masked-table th,.masked-table td{padding:calc(var(--u)*8);border-bottom:1px solid var(--rule);text-align:left;}
+.step-indicator{display:flex;gap:calc(var(--u)*16);font-size:calc(var(--u)*13);color:var(--muted);margin-bottom:calc(var(--u)*12);}
+.roi-note{font-size:calc(var(--u)*13);color:var(--muted);}
+@media(max-width:767px){.split-card{grid-template-columns:1fr;}}
