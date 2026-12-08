@@ -77,8 +77,8 @@ import Footer from '../components/Footer.astro';
         <div class="sec-head"><span class="sec-tag">Pipeline ROI Calculator</span><h2>Project Revenue From Monthly Leads</h2></div>
         <div class="split-card">
           <div class="split-left">
-            <div class="f-group"><label>Monthly Leads Target</label><input type="number" id="roi-leads" value="50" min="1" /></div>
-            <div class="f-group"><label>Average Deal Size (USD)</label><input type="number" id="roi-deal" value="5000" min="1" /></div>
+            <div class="f-group"><label>Monthly Leads Target</label><input type="text" inputmode="numeric" pattern="[0-9]*" id="roi-leads" value="50" /></div>
+            <div class="f-group"><label>Average Deal Size (USD)</label><input type="text" inputmode="numeric" pattern="[0-9]*" id="roi-deal" value="5000" /></div>
           </div>
           <div class="split-right">
             <span class="tam-label">Projected Monthly Revenue</span>
@@ -136,7 +136,7 @@ import Footer from '../components/Footer.astro';
   window.onTurnstile = function(token){ document.getElementById('turnstile-token').value = token; };
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script is:inline> const tamData = {global:{ceo:12400,vp:8200,cto:5100},apac:{ceo:3100,vp:2050,cto:1275},emea:{ceo:4200,vp:2772,cto:1734},na:{ceo:5100,vp:3363,cto:2091}}, logistics:{global:{ceo:6200,vp:4092,cto:2548},apac:{ceo:1550,vp:1023,cto:637},emea:{ceo:2108,vp:1381,cto:866},na:{ceo:2542,vp:1678,cto:1045}}, healthcare:{global:{ceo:9800,vp:6468,cto:4028},apac:{ceo:2450,vp:1617,cto:1007},emea:{ceo:3332,vp:2199,cto:1369},na:{ceo:4018,vp:2652,cto:1652}}, manufacturing:{global:{ceo:15600,vp:10296,cto:6412},apac:{ceo:3900,vp:2574,cto:1603},emea:{ceo:5304,vp:3499,cto:2180},na:{ceo:6396,vp:4221,cto:2629}} };
+<script is:inline> const tamData = {saas:{global:{ceo:12400,vp:8200,cto:5100},apac:{ceo:3100,vp:2050,cto:1275},emea:{ceo:4200,vp:2772,cto:1734},na:{ceo:5100,vp:3363,cto:2091}}, logistics:{global:{ceo:6200,vp:4092,cto:2548},apac:{ceo:1550,vp:1023,cto:637},emea:{ceo:2108,vp:1381,cto:866},na:{ceo:2542,vp:1678,cto:1045}}, healthcare:{global:{ceo:9800,vp:6468,cto:4028},apac:{ceo:2450,vp:1617,cto:1007},emea:{ceo:3332,vp:2199,cto:1369},na:{ceo:4018,vp:2652,cto:1652}}, manufacturing:{global:{ceo:15600,vp:10296,cto:6412},apac:{ceo:3900,vp:2574,cto:1603},emea:{ceo:5304,vp:3499,cto:2180},na:{ceo:6396,vp:4221,cto:2629}} };
   const ind = document.getElementById('tam-industry');
   const reg = document.getElementById('tam-region');
   const role = document.getElementById('tam-role');
@@ -148,7 +148,7 @@ import Footer from '../components/Footer.astro';
   const leads = document.getElementById('roi-leads');
   const deal = document.getElementById('roi-deal');
   const roiResult = document.getElementById('roi-result');
-  function updateRoi() { const r = (Number(leads.value) || 0) * (Number(deal.value) || 0); roiResult.textContent = '$' + r.toLocaleString(); }
+  function updateRoi() { const l = leads.value.replace(/\D/g,''); const d = deal.value.replace(/\D/g,''); leads.value = l; deal.value = d; const r = (Number(l)||0)*(Number(d)||0); roiResult.textContent = '$' + r.toLocaleString(); }
   [leads, deal].forEach(el => el.addEventListener('input', updateRoi));
   updateRoi();
 
@@ -156,8 +156,8 @@ import Footer from '../components/Footer.astro';
   const status = document.getElementById('form-status');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const fd = new FormData(form);
     const freeDomains = ['gmail.com','yahoo.com','hotmail.com','outlook.com','aol.com','icloud.com','protonmail.com'];
-    const email = (fd.get('work_email')||'').toLowerCase();
     if (freeDomains.includes(email.split('@')[1])) { status.textContent = 'Please use a business email address.'; return; }
     if (!document.getElementById('turnstile-token').value) { status.textContent = 'Please complete the verification.'; return; }
     const payload = { full_name: fd.get('full_name'), work_email: fd.get('work_email'), company_website: fd.get('company_website'), phone_number: fd.get('phone_number') || null, solution_track: fd.get('solution_track'), target_industry: fd.get('target_industry'), monthly_lead_goal: Number(fd.get('monthly_lead_goal')) || null, turnstile_token: document.getElementById('turnstile-token').value };

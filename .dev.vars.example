@@ -6,10 +6,10 @@
 ENVIRONMENT=staging
 
 # Cloudflare Turnstile (free) — server-side secret used by functions/api/leads/submit.ts
+# Get keys at: https://dash.cloudflare.com/ → Turnstile
+# Staging: use test keys (1x00000000000000000000AA / 1x0000000000000000000000000000000AA)
+# Production: replace with your site/secret keys
 TURNSTILE_SECRET_KEY=
-
-# Public Turnstile site key — baked into the build, read by LeadForm.astro.
-# Prefix with PUBLIC_ so Astro exposes it to the client.
 PUBLIC_TURNSTILE_SITE_KEY=
 
 # Editorial handoff webhook (Discord/Slack free). Leave empty in staging to skip.
@@ -24,11 +24,14 @@ PUBLIC_CF_WA_TOKEN=
 # GA4 Measurement ID (free, e.g. G-XXXXXXXXXX). Empty = GA4 not loaded.
 PUBLIC_GA4_ID=
 
-# Resend email API (free 100/day). Used by submit.ts for auto-reply to lead.
-RESEND_API_KEY=
+# Email confirmation via Cloudflare Email Workers
+# Requires: verified domain in Cloudflare Email Routing + DNS (MX, SPF, DKIM)
+# EMAIL_FROM=noreply@yourdomain.com
+# EMAIL_DOMAIN=yourdomain.com
 
-# Sender email (verified in Resend). E.g. hello@yourdomain.com
-FROM_EMAIL=
-
-# Admin token for protected endpoints (status update, CSV export). Generate with: openssl rand -hex 32
+# Admin token for protected endpoints (status update, CSV export, stats, leads list).
+# Generate with: openssl rand -hex 32
 ADMIN_TOKEN=
+
+# Optional: separate secret for auth cookie signing (defaults to ADMIN_TOKEN)
+# AUTH_SECRET=
